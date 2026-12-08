@@ -107,8 +107,15 @@ for provenance. They are superseded by the scripts above.
 ## Data
 
 The extracted knowledge graphs are in `data/` (gzipped CSV). Each triple
-carries the DOI of its source paper, with a paragraph suffix
-(e.g. `…/j.jechem.2021.05.027_p2_8`).
+records the paragraph it was extracted from, in three columns:
+
+| Column | Example | Meaning |
+|---|---|---|
+| `doi` | `10.1016/j.jechem.2021.05.027` | DOI of the source paper |
+| `paragraph_id` | `p2_8` | Paragraph within that paper |
+| `doi_url` | `https://doi.org/10.1016/j.jechem.2021.05.027` | Resolvable link to the paper |
+
+`doi` + `paragraph_id` together identify a source paragraph.
 
 | File | Rows | Contents |
 |---|---|---|
