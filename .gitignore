@@ -50,5 +50,6 @@ id_ed25519*
 !chemical_kg/electrolyte_solvents_additives.csv
 !chemical_kg/manual_synonyms.csv
 !chemical_kg/manual_blocklist.csv
+!20241217_saltCandidates.csv
 !data/judge_evaluations.csv
 !data/human_evaluations.csv
