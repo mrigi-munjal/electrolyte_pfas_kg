@@ -71,8 +71,8 @@ Here `w(j)` is the MatKG co-occurrence `Count`, which is the number of distinct 
 
 **Triple quality** (`battery_kg/llm_triple_evaluation.py`, `analyze_human_agreement.py`):
 
-- Two LLM judges, different from and larger than the extractor, scored 600 triples (300 per KG): Mistral-Large-3-675B, 83.3% PASS, and LLaMA-3.1-405B, 86.7% PASS.
-- The judges agreed 90.3% of the time. Cohen's κ is 0.622 and Gwet's AC1 is 0.870; κ is depressed by the ~85% PASS prevalence.
+- Two LLM judges, different from and larger than the extractor, scored 600 triples (300 per KG): Mistral-Large-3-675B, 83.3% PASS, and LLaMA-3.1-405B, 87.5% PASS.
+- The judges agreed 90.5% of the time. Cohen's κ is 0.620 and Gwet's AC1 is 0.873; κ is depressed by the ~85% PASS prevalence. Every verdict, with each judge's reasoning, is in `data/judge_evaluations.csv`.
 - A stratified 50-triple human subsample gives a design-weighted precision of **88.9%**. Where both judges agreed, the human agreed 30/30.
 
 ## Models
@@ -122,6 +122,19 @@ records the paragraph it was extracted from, in three columns:
 | `battery_kg_triples.csv.gz` | 316,846 | Battery-system KG as extracted (5 rows have a blank object) |
 | `battery_kg_triples_canonical.csv.gz` | 231,658 | Battery-system KG after canonicalisation |
 | `salt_kg_triples_canonical.csv.gz` | 27,993 | Salt KG with canonical subject/relation/object names (input to Japp) |
+
+`judge_evaluations.csv` has the 600 judged triples (300 per KG), one row
+each: the triple, its source (`doi`, `paragraph_id`, `doi_url`), and each
+judge's verdict (`mistral_verdict`, `llama_verdict`: PASS or FAIL) and
+reasoning. A triple is judged PASS if its source paragraph supports it.
+
+**Correction (December 2026).** An earlier version of the evaluation
+matched the two judges' verdicts by subject, relation and object only.
+Five salt-KG triples share those with another sampled triple from a
+different paragraph, so they had been given LLaMA's verdict on the wrong
+paragraph (FAIL instead of PASS). This file pairs the judges by source
+paragraph. It changes the LLaMA PASS rate from 86.7% to 87.5% and judge
+agreement from 90.3% to 90.5%.
 
 Source-paragraph text is not redistributed, because it is copyrighted
 publisher content. The scripts read the full versions of these files,
