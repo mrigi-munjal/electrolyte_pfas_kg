@@ -1,0 +1,53 @@
+human_id,eval_id,dataset,subject,relation,object,doi,paragraph_id,doi_url,mistral_verdict,llama_verdict,human_verdict,human_notes,judge_cell,cell_population,cell_sampled,design_weight,in_sample
+T001,E404,salt_kg,LiClO4,CO OCCURS WITH,CLSP,10.1016/j.mtener.2021.100836,p3_6,https://doi.org/10.1016/j.mtener.2021.100836,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T002,E435,salt_kg,LiTFSI,USED IN,battery,10.1016/j.jelechem.2021.115464,p2_17,https://doi.org/10.1016/j.jelechem.2021.115464,FAIL,PASS,PASS,,FAIL/PASS,41,10,4.1,True
+T003,E238,battery_kg,salt additives,CO OCCURS WITH,LNMO cathode,10.1016/j.nanoen.2017.07.051,p3_15,https://doi.org/10.1016/j.nanoen.2017.07.051,FAIL,PASS,PASS,,FAIL/PASS,41,10,4.1,True
+T004,E348,salt_kg,LiTFSI,HAS PROPERTY,bulk resistance of 89 Ω for SPE-14,10.1016/j.jallcom.2018.01.263,p3_10,https://doi.org/10.1016/j.jallcom.2018.01.263,PASS,FAIL,PASS,,PASS/FAIL,16,10,1.6,True
+T005,E504,salt_kg,LiTFSI,AFFECTS PROPERTY OF,decreases interfacial resistance,10.1016/j.jpowsour.2018.09.080,p4_2,https://doi.org/10.1016/j.jpowsour.2018.09.080,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T006,E562,salt_kg,LiPF6,USED IN,lithium-ion battery,10.1016/j.ceramint.2017.09.055,p2_8,https://doi.org/10.1016/j.ceramint.2017.09.055,PASS,PASS,PASS,,PASS/PASS,,,,False
+T007,E519,salt_kg,LiFSI,AFFECTS PROPERTY OF,increases cycling stability,10.1016/j.ssi.2020.115519,p3_26,https://doi.org/10.1016/j.ssi.2020.115519,FAIL,FAIL,FAIL,,FAIL/FAIL,59,10,5.9,True
+T008,E361,salt_kg,LiTFSI,HAS PROPERTY,non-flammability,10.1016/j.jpowsour.2009.08.056,p1_3,https://doi.org/10.1016/j.jpowsour.2009.08.056,FAIL,FAIL,FAIL,,FAIL/FAIL,59,10,5.9,True
+T009,E073,battery_kg,bulk electronic conductivity,HAS VALUE,5 × 104 S cm−1,10.1016/j.jallcom.2013.02.080,p1_3,https://doi.org/10.1016/j.jallcom.2013.02.080,FAIL,PASS,PASS,,FAIL/PASS,41,10,4.1,True
+T010,E377,salt_kg,LiFBSI,HAS CHEMICAL STRUCTURE,"4,4′-difluorobenzene sulfonyl imide",10.1016/j.jpowsour.2021.229765,p2_3,https://doi.org/10.1016/j.jpowsour.2021.229765,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T011,E592,salt_kg,LiPF6,USED IN,CR2025 coin-type cells,10.1016/j.electacta.2020.136743,p2_8,https://doi.org/10.1016/j.electacta.2020.136743,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T012,E134,battery_kg,LiMnxFeyPO4,HAS CHEMICAL STRUCTURE,olivine structure,10.1016/j.electacta.2016.11.156,p3_3,https://doi.org/10.1016/j.electacta.2016.11.156,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T013,E383,salt_kg,LiBF4,HAS CONCENTRATION IN ELECTROLYTE,1.0 mol/L,10.1016/j.electacta.2011.10.041,p3_3,https://doi.org/10.1016/j.electacta.2011.10.041,FAIL,PASS,PASS,,FAIL/PASS,41,10,4.1,True
+T014,E011,battery_kg,carbon coating,AFFECTS PROPERTY OF,electrochemical performances of LiFePO4-based Li-ion batteries,10.1016/j.apsusc.2015.10.224,p1_2,https://doi.org/10.1016/j.apsusc.2015.10.224,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T015,E071,battery_kg,BS,CO OCCURS WITH,SEI film,10.1016/j.ssi.2013.10.047,p4_2,https://doi.org/10.1016/j.ssi.2013.10.047,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T016,E236,battery_kg,PEO-PPO-PEO,HAS PROPERTY,crystallinity,10.1016/j.electacta.2019.134560,p1_7,https://doi.org/10.1016/j.electacta.2019.134560,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T017,E040,battery_kg,PYR14TFSI,OPERATING TEMP RANGE,60°C,10.1016/j.electacta.2011.01.116,p1_6,https://doi.org/10.1016/j.electacta.2011.01.116,PASS,FAIL,PASS,,PASS/FAIL,16,10,1.6,True
+T018,E510,salt_kg,LiPF6,USED IN,lithium-ion battery,10.1016/j.ssi.2005.04.034,p3_10,https://doi.org/10.1016/j.ssi.2005.04.034,PASS,PASS,PASS,,PASS/PASS,,,,False
+T019,E456,salt_kg,LiTFSI,DISSOLVED IN,PYR14TFSI,10.1016/j.electacta.2011.01.116,p3_3,https://doi.org/10.1016/j.electacta.2011.01.116,PASS,FAIL,PASS,,PASS/FAIL,16,10,1.6,True
+T020,E528,salt_kg,LiTFSI,CO OCCURS WITH,Sn(OTf)2,10.1016/j.mtener.2022.100984,p2_9,https://doi.org/10.1016/j.mtener.2022.100984,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T021,E123,battery_kg,LiMnPO4,HAS DIMENSIONS,"3 μm long, and several hundred nm in diameter",10.1016/j.jpowsour.2007.06.189,p3_14,https://doi.org/10.1016/j.jpowsour.2007.06.189,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T022,E467,salt_kg,LiPF6,CO OCCURS WITH,vinylene carbonate,10.1016/j.ceramint.2017.05.315,p2_4,https://doi.org/10.1016/j.ceramint.2017.05.315,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T023,E228,battery_kg,Li10GeP2S12,HAS PROPERTY,coupled with lithium metal in a Swagelok cell,10.1016/j.jpowsour.2012.11.130,p2_14,https://doi.org/10.1016/j.jpowsour.2012.11.130,FAIL,FAIL,FAIL,,FAIL/FAIL,59,10,5.9,True
+T024,E208,battery_kg,graphene,AFFECTS PROPERTY OF,prevents dissolution of manganese,10.1016/j.electacta.2016.07.140,p1_3,https://doi.org/10.1016/j.electacta.2016.07.140,FAIL,PASS,PASS,,FAIL/PASS,41,10,4.1,True
+T025,E042,battery_kg,Hg/HgO,USED IN,battery cell,10.1016/j.carbon.2019.04.025,p2_8,https://doi.org/10.1016/j.carbon.2019.04.025,FAIL,PASS,PASS,,FAIL/PASS,41,10,4.1,True
+T026,E170,battery_kg,LiFePO4,HAS COMPOSITION,≈20 nm nanoparticles,10.1016/j.apsusc.2018.07.199,p1_4,https://doi.org/10.1016/j.apsusc.2018.07.199,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T027,E292,battery_kg,LiClO4,DISSOLVED IN,PEO,10.1016/j.jmat.2019.04.002,p2_11,https://doi.org/10.1016/j.jmat.2019.04.002,PASS,FAIL,PASS,,PASS/FAIL,16,10,1.6,True
+T028,E358,salt_kg,LiCF3SO3,HAS PROPERTY,transference number of 0.5,10.1016/j.ssi.2017.12.039,p3_12,https://doi.org/10.1016/j.ssi.2017.12.039,FAIL,FAIL,FAIL,,FAIL/FAIL,59,10,5.9,True
+T029,E174,battery_kg,glucose,DISSOLVED IN,deionized water,10.1016/j.jallcom.2018.06.016,p2_2,https://doi.org/10.1016/j.jallcom.2018.06.016,FAIL,PASS,PASS,,FAIL/PASS,41,10,4.1,True
+T030,E215,battery_kg,anode to cathode capacity ratio,AFFECTS PROPERTY OF,volume expansion,10.1016/j.jpowsour.2018.05.002,p3_9,https://doi.org/10.1016/j.jpowsour.2018.05.002,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T031,E597,salt_kg,Pyr13TFSI,HAS PROPERTY,phase transition at ca. 20 °C,10.1016/j.electacta.2016.08.025,p3_3,https://doi.org/10.1016/j.electacta.2016.08.025,FAIL,FAIL,FAIL,,FAIL/FAIL,59,10,5.9,True
+T032,E419,salt_kg,LiPF6,DISSOLVED IN,"ethylene carbonate (EC), ethyl methyl carbonate (EMC) and dimethyl carbonate (DMC)",10.1016/j.cej.2022.135827,p4_7,https://doi.org/10.1016/j.cej.2022.135827,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T033,E462,salt_kg,LiNO3,DISSOLVED IN,aqueous solution,10.1016/j.electacta.2014.10.148,p4_2,https://doi.org/10.1016/j.electacta.2014.10.148,FAIL,PASS,PASS,,FAIL/PASS,41,10,4.1,True
+T034,E008,battery_kg,LiFe0.6Mn0.4PO4/C microspheres,HAS PROPERTY,stable mid-voltages,10.1016/j.jpowsour.2014.05.102,p3_19,https://doi.org/10.1016/j.jpowsour.2014.05.102,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T035,E082,battery_kg,Dilithium Sulfide/Dilithium;sulfide,HAS PROPERTY,becomes more and more stable during charging-discharging process,10.1016/j.ensm.2018.04.030,p2_11,https://doi.org/10.1016/j.ensm.2018.04.030,FAIL,FAIL,FAIL,maybe FAIL,FAIL/FAIL,59,10,5.9,True
+T036,E115,battery_kg,ellipsoidal LiFePO4 nanoparticles,AFFECTS PROPERTY OF,reduces interfacial resistance,10.1016/j.apt.2013.09.004,p3_21,https://doi.org/10.1016/j.apt.2013.09.004,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T037,E029,battery_kg,LiFe0.4Mn0.6PO4/C/rGO,HAS COMPOSITION,LiFe0.4Mn0.6PO4/C,10.1016/j.carbon.2020.07.030,p3_18,https://doi.org/10.1016/j.carbon.2020.07.030,PASS,FAIL,PASS,maybe FAIL,PASS/FAIL,16,10,1.6,True
+T038,E442,salt_kg,LiTFSI,CO OCCURS WITH,LiPF6,10.1016/j.nanoen.2019.103927,p1_4,https://doi.org/10.1016/j.nanoen.2019.103927,FAIL,PASS,FAIL,,FAIL/PASS,41,10,4.1,True
+T039,E249,battery_kg,LiPF6,OPERATING TEMP RANGE,120°C,10.1016/j.jpowsour.2013.10.106,p2_8,https://doi.org/10.1016/j.jpowsour.2013.10.106,FAIL,FAIL,FAIL,,FAIL/FAIL,59,10,5.9,True
+T040,E269,battery_kg,transition metal ions,AFFECTS PROPERTY OF,structure transition from layered to spine,10.1016/j.ssi.2021.115629,p3_14,https://doi.org/10.1016/j.ssi.2021.115629,PASS,FAIL,PASS,maybe FAIL,PASS/FAIL,16,10,1.6,True
+T041,E396,salt_kg,LiPF6,DISSOLVED IN,EC/DMC/EMC,10.1016/j.memsci.2020.118108,p2_21,https://doi.org/10.1016/j.memsci.2020.118108,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T042,E151,battery_kg,lithium metal,HAS PROPERTY,promotes the uniform deposition of lithium-ion,10.1016/j.cej.2022.135779,p2_15,https://doi.org/10.1016/j.cej.2022.135779,FAIL,FAIL,FAIL,,FAIL/FAIL,59,10,5.9,True
+T043,E401,salt_kg,LiPDSFSI,HAS PROPERTY,high oxidation stability,10.1016/j.jpowsour.2020.227980,p1_5,https://doi.org/10.1016/j.jpowsour.2020.227980,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T044,E543,salt_kg,LiTFSI,AFFECTS PROPERTY OF,reduces segmental motion of PEO chains,10.1016/j.jpowsour.2018.08.077,p3_6,https://doi.org/10.1016/j.jpowsour.2018.08.077,PASS,FAIL,PASS,,PASS/FAIL,16,10,1.6,True
+T045,E195,battery_kg,N-methyl-2-pyrrolidone,DISSOLVED IN,GPE,10.1016/j.jechem.2020.01.019,p3_7,https://doi.org/10.1016/j.jechem.2020.01.019,FAIL,FAIL,FAIL,Can NMP be dissolved in GPE?,FAIL/FAIL,59,10,5.9,True
+T046,E220,battery_kg,PEN@PDA-PEI,USED IN,battery cell,10.1016/j.memsci.2022.120262,p3_8,https://doi.org/10.1016/j.memsci.2022.120262,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T047,E088,battery_kg,P-PMHS,OPERATING TEMP RANGE,30°C to 80°C,10.1016/j.jallcom.2018.01.263,p2_7,https://doi.org/10.1016/j.jallcom.2018.01.263,PASS,FAIL,FAIL,,PASS/FAIL,16,10,1.6,True
+T048,E548,salt_kg,Li2S8,HAS ROLE,reinforce solid-electrolyte interphase (SEI) components and structure,10.1016/j.mtener.2021.100871,p1_3,https://doi.org/10.1016/j.mtener.2021.100871,PASS,PASS,PASS,,PASS/PASS,484,20,24.2,True
+T049,E551,salt_kg,LiTFSI,HAS PROPERTY,ionic conductivity of 1.20 × 10⁻³ S cm⁻¹ at 60 °C,10.1016/j.memsci.2021.119891,p3_7,https://doi.org/10.1016/j.memsci.2021.119891,FAIL,FAIL,FAIL,maybe FAIL,FAIL/FAIL,59,10,5.9,True
+T050,E576,salt_kg,NOBF4,CO OCCURS WITH,PC,10.1016/j.chempr.2017.10.003,p4_3,https://doi.org/10.1016/j.chempr.2017.10.003,FAIL,PASS,PASS,,FAIL/PASS,41,10,4.1,True
+T051,E352,salt_kg,LiAsF6,USED IN,lithium-ion battery,10.1016/j.electacta.2011.09.041,p3_3,https://doi.org/10.1016/j.electacta.2011.09.041,PASS,FAIL,PASS,,PASS/FAIL,16,10,1.6,True
+T052,E511,salt_kg,FTFSI,HAS PROPERTY,absence of any detectable crystallization down to −150 °C,10.1016/j.jpowsour.2014.06.170,p1_4,https://doi.org/10.1016/j.jpowsour.2014.06.170,PASS,FAIL,PASS,,PASS/FAIL,16,10,1.6,True

@@ -51,3 +51,4 @@ id_ed25519*
 !chemical_kg/manual_synonyms.csv
 !chemical_kg/manual_blocklist.csv
 !data/judge_evaluations.csv
+!data/human_evaluations.csv

@@ -73,7 +73,7 @@ Here `w(j)` is the MatKG co-occurrence `Count`, which is the number of distinct 
 
 - Two LLM judges, different from and larger than the extractor, scored 600 triples (300 per KG): Mistral-Large-3-675B, 83.3% PASS, and LLaMA-3.1-405B, 87.5% PASS.
 - The judges agreed 90.5% of the time. Cohen's κ is 0.620 and Gwet's AC1 is 0.873; κ is depressed by the ~85% PASS prevalence. Every verdict, with each judge's reasoning, is in `data/judge_evaluations.csv`.
-- A stratified 50-triple human subsample gives a design-weighted precision of **88.9%**. Where both judges agreed, the human agreed 30/30.
+- A stratified 50-triple human subsample gives a design-weighted precision of **89.2%** (95% CI 88.0–90.4%). Where both judges agreed, the human agreed 30/30. Every human verdict is in `data/human_evaluations.csv`.
 
 ## Models
 
@@ -122,6 +122,8 @@ records the paragraph it was extracted from, in three columns:
 | `battery_kg_triples.csv.gz` | 316,846 | Battery-system KG as extracted (5 rows have a blank object) |
 | `battery_kg_triples_canonical.csv.gz` | 231,658 | Battery-system KG after canonicalisation |
 | `salt_kg_triples_canonical.csv.gz` | 27,993 | Salt KG with canonical subject/relation/object names (input to Japp) |
+| `judge_evaluations.csv` | 600 | LLM-judge verdicts on a random sample of triples, 300 per KG |
+| `human_evaluations.csv` | 52 | Human verdicts on a stratified subsample of the judged triples (50 in the sample, 2 retired) |
 
 `judge_evaluations.csv` has the 600 judged triples (300 per KG), one row
 each: the triple, its source (`doi`, `paragraph_id`, `doi_url`), and each
@@ -135,6 +137,23 @@ different paragraph, so they had been given LLaMA's verdict on the wrong
 paragraph (FAIL instead of PASS). This file pairs the judges by source
 paragraph. It changes the LLaMA PASS rate from 86.7% to 87.5% and judge
 agreement from 90.3% to 90.5%.
+
+`human_evaluations.csv` has the human verdict (`human_verdict`, with any
+`human_notes`) on the triples a human re-judged. `eval_id` links each row
+to `judge_evaluations.csv`. The 50 triples with `in_sample` = True were
+sampled 20:10:10:10 across the four joint judge verdicts (`judge_cell`,
+Mistral/LLaMA: PASS/PASS, FAIL/FAIL, FAIL/PASS, PASS/FAIL), with 5 per KG
+in every cell except 10 in PASS/PASS. Because the rare cells are
+oversampled, a raw average over this file is biased: weight each row by
+`design_weight` (= `cell_population` / `cell_sampled`) to estimate a rate
+over all 600 judged triples.
+
+The sample was first drawn on the uncorrected verdicts. After the
+correction, two sampled triples (T006, T018) were in PASS/PASS rather than
+PASS/FAIL. They were retired (`in_sample` = False; their verdicts are kept
+here) and replaced by two triples drawn at random from the unsampled
+PASS/FAIL salt-KG triples (T051, T052), which restores the 20:10:10:10
+design.
 
 Source-paragraph text is not redistributed, because it is copyrighted
 publisher content. The scripts read the full versions of these files,

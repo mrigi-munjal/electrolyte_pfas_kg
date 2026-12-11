@@ -391,8 +391,17 @@ def save_results(
         json.dump(agreement, f, indent=2)
     
     # Create combined CSV
+    # Pair the judges by position: both judged the same triple list in the
+    # same order. Do NOT match on (subject, relation, object): the sample can
+    # hold the same triple from different paragraphs, and a key match then
+    # attaches a verdict given on another paragraph (the 2026-12-10 bug).
+    if len(results_mistral) != len(results_llama):
+        raise ValueError("judge result lists differ in length")
     combined = []
-    for r1 in results_mistral:
+    for r1, r2 in zip(results_mistral, results_llama):
+        for field in ('dataset', 'subject', 'relation', 'object', 'original_index', 'source_text'):
+            if r1.get(field) != r2.get(field):
+                raise ValueError(f"judge results out of step on {field}: {r1.get(field)!r} vs {r2.get(field)!r}")
         row = {
             'subject': r1['subject'],
             'relation': r1['relation'],
@@ -400,15 +409,9 @@ def save_results(
             'dataset': r1['dataset'],
             'source_text': r1.get('source_text', ''),  # Full source text (no truncation)
             'mistral_correctness': r1['correctness'],
+            'llama_correctness': r2['correctness'],
+            'agreement': 'AGREE' if r1['correctness'] == r2['correctness'] else 'DISAGREE',
         }
-        # Find matching llama result
-        for r2 in results_llama:
-            if (r1['subject'] == r2['subject'] and 
-                r1['relation'] == r2['relation'] and 
-                r1['object'] == r2['object']):
-                row['llama_correctness'] = r2['correctness']
-                row['agreement'] = 'AGREE' if r1['correctness'] == r2['correctness'] else 'DISAGREE'
-                break
         combined.append(row)
     
     df = pd.DataFrame(combined)
