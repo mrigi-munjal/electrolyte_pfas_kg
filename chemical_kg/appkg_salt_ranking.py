@@ -56,7 +56,8 @@ MAX_PHRASE_TOKENS = 4     # longer mentions are formulation phrases
 GENERIC = {"lithium", "li", "lisalt", "lisalts", "lithiumsalt",
            "lithiumsalts", "salt", "salts", "carbonate", "carbonatesalt",
            "electrolyte", "electrolytesalt", "conductingsalt", "smsalt",
-           "liquidelectrolyte", "anion", "cation", "additive"}
+           "liquidelectrolyte", "anion", "cation", "additive",
+           "lix"}   # "LiX" = lithium salt of a generic anion X
 
 
 def build_synonym_lookup():

@@ -26,6 +26,11 @@ from typing import Dict, List, Tuple, Set, Optional
 import logging
 from urllib.parse import quote
 from datetime import datetime
+import os
+
+from curated_abbreviations import (ABBREVIATION_OVERRIDES, NON_CHEMICAL_TERMS,
+                                   PUBCHEM_VERIFIED_ABBREVIATIONS,
+                                   is_abbreviation)
 
 # Configure logging
 logging.basicConfig(
@@ -45,6 +50,7 @@ class SaltOntologyCleanerWithSource:
         self.entity_stats = {}
         self.entity_mappings = {}
         self.load_manual_mappings()
+        self.load_pubchem_cache()
         
     def load_manual_mappings(self):
         """Load manual entity mappings and synonyms."""
@@ -132,6 +138,20 @@ class SaltOntologyCleanerWithSource:
         }
         
         logger.info(f"✅ Loaded {len(self.manual_mappings)} manual mappings")
+        # lower-case index of the curated mappings only (first key wins)
+        self.curated_keys_lower = {}
+        for key, value in self.manual_mappings.items():
+            self.curated_keys_lower.setdefault(key.lower(), value)
+
+    def load_pubchem_cache(self):
+        """Reuse the saved PubChem cache, so a rerun resolves names the
+        way the published run did instead of re-querying PubChem, whose
+        records change over time."""
+        cache_file = os.path.join(self.output_dir, "pubchem_cache.json")
+        if os.path.exists(cache_file):
+            with open(cache_file) as f:
+                self.pubchem_cache = json.load(f)
+            logger.info(f"✅ Loaded {len(self.pubchem_cache)} cached PubChem lookups")
         
     def normalize_entity_name(self, name: str) -> str:
         """Normalize entity name for consistent processing."""
@@ -208,13 +228,32 @@ class SaltOntologyCleanerWithSource:
         # Check manual mappings first
         if normalized in self.manual_mappings:
             return self.manual_mappings[normalized]
-            
-        # Check case-insensitive manual mappings
+
         normalized_lower = normalized.lower()
+
+        # Case-insensitive match against the curated manual mappings only
+        # (LITFSI -> LiTFSI). PubChem hits cached into manual_mappings are
+        # matched case-insensitively only after the guards below, so a
+        # cached formula hit such as Sn -> tin cannot leak onto SN.
+        if normalized_lower in self.curated_keys_lower:
+            return self.curated_keys_lower[normalized_lower]
+
+        # Guards against unsafe PubChem name lookups: see
+        # curated_abbreviations.py for the rule and the evidence.
+        if normalized in ABBREVIATION_OVERRIDES:
+            return ABBREVIATION_OVERRIDES[normalized]
+        if normalized_lower in NON_CHEMICAL_TERMS:
+            return normalized
+        if (is_abbreviation(normalized)
+                and normalized not in PUBCHEM_VERIFIED_ABBREVIATIONS):
+            return normalized
+
+        # Case-insensitive match against everything else, including
+        # PubChem results cached from earlier entities
         for key, value in self.manual_mappings.items():
             if key.lower() == normalized_lower:
                 return value
-                
+
         # Try PubChem lookup for chemical-looking names
         if self.looks_like_chemical(normalized):
             pubchem_result = self.query_pubchem_by_name(normalized)
@@ -546,8 +585,9 @@ class SaltOntologyCleanerWithSource:
 def main():
     """Main function."""
     # Configuration - using the raw extraction JSON that has paragraphs
-    input_file = "salt_analysis_output/enhanced_salt_extraction_raw_20250815_225432.json"
-    output_dir = "salt_analysis_output/canonical"
+    here = os.path.dirname(os.path.abspath(__file__))
+    input_file = os.path.join(here, "enhanced_salt_extraction_raw_20250815_225432.json")
+    output_dir = os.path.join(here, "canonical")
     
     # Create and run cleaner
     cleaner = SaltOntologyCleanerWithSource(input_file, output_dir)

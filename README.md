@@ -17,10 +17,10 @@ Five salts rank in the top 10 of both views:
 
 | Salt | Jchem rank (score) | Japp rank (score) | Fluorine status |
 |---|---|---|---|
-| LiNO3 | 1 (0.458) | 6 (0.0222) | fluorine-free |
-| LiClO4 | 4 (0.233) | 3 (0.0570) | fluorine-free |
-| Li2SO4 | 3 (0.235) | 9 (0.0135) | fluorine-free |
-| LiPF6 | 7 (0.221) | 1 (0.0800) | fluorinated incumbent |
+| LiNO3 | 1 (0.458) | 7 (0.0222) | fluorine-free |
+| LiClO4 | 4 (0.233) | 3 (0.0571) | fluorine-free |
+| Li2SO4 | 3 (0.235) | 9 (0.0134) | fluorine-free |
+| LiPF6 | 7 (0.221) | 1 (0.0808) | fluorinated incumbent |
 | LiOTf | 8 (0.178) | 8 (0.0189) | PFAS (CF3) |
 
 LiPF6 and LiOTf are fluorinated, so they cannot be substitutes. That
@@ -58,7 +58,7 @@ Here `w(j)` is the MatKG co-occurrence `Count`, which is the number of distinct 
 1. Mistral-Small-3.1-24B extracts triples from literature paragraphs against two ontologies:
    - a battery-system ontology: 316,841 triples, 129 relation types, 2,088 papers;
    - a salt-centred ontology: 27,993 triples, 302 salt subjects, 10 relation types.
-2. Entities are canonicalised by name and PubChem CID.
+2. Entities are canonicalised by name and PubChem CID. In the salt KG, only formulas (LiF, LiNO3) and full names are looked up in PubChem. Abbreviations (PEO, VC, HF) and generic words are never sent there: PubChem's name search resolves them to unrelated compounds. They are resolved from a curated table built from the source papers' own definitions (`salt_analysis_output/curated_abbreviations.py`), or else kept as written.
 3. Salt mentions are remapped onto the same InChIKey components as Jchem. This merges split identities, for example five separate LiTFSI forms. Novel salts with no PubChem record are kept as named pseudo-components.
 4. Japp is the same weighted Jaccard, where `w(o)` counts how often a salt is stated with object `o`.
 
@@ -138,6 +138,20 @@ different paragraph, so they had been given LLaMA's verdict on the wrong
 paragraph (FAIL instead of PASS). This file pairs the judges by source
 paragraph. It changes the LLaMA PASS rate from 86.7% to 87.5% and judge
 agreement from 90.3% to 90.5%.
+
+**Correction (December 2026): salt-KG canonical names.** The salt KG's
+name canonicalisation had adopted PubChem name-search hits unchecked, so
+some abbreviations got the identity of an unrelated compound: PEO (706
+rows) became hydrogen peroxide (PEO is its Protein Data Bank ligand code),
+VC chloroethylene, FEC an iron porphyrin, HF hafnium, IL and SL
+dipeptides, and "ambient temperature" a reagent listed under that synonym.
+`salt_kg_triples_canonical.csv.gz` now carries corrected
+`subject_canonical` (80 rows) and `object_canonical` (1,392 rows)
+values; the `subject`, `relation` and `object` columns, as extracted, are
+unchanged. In the Japp ranking the same ten salts stay in the top 10, and
+LiDFOB and LiNO3 swap at ranks 6 and 7. The judge and human verdicts are
+unaffected, because they assessed the extracted `object` against the
+source paragraph.
 
 `human_evaluations.csv` has the human verdict (`human_verdict`, with any
 `human_notes`) on the triples a human re-judged. `eval_id` links each row
