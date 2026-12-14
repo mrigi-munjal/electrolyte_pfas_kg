@@ -34,6 +34,21 @@ names LiBOB, LiClO4, LiNO3 and cyano-based anions as the leading
 fluorine-free routes. It appears in neither KG's source corpus. LiBOB is
 Japp rank 4; it is low in Jchem only because MatKG covers it sparsely.
 
+**Japp top 10** (similarity to LiTFSI in the application KG):
+
+| Rank | Salt | Japp |
+|---|---|---|
+| 1 | LiPF6 | 0.0808 |
+| 2 | LiFSI | 0.0743 |
+| 3 | LiClO4 | 0.0571 |
+| 4 | LiBOB | 0.0317 |
+| 5 | LiBF4 | 0.0269 |
+| 6 | LiDFOB | 0.0230 |
+| 7 | LiNO3 | 0.0222 |
+| 8 | LiOTf | 0.0189 |
+| 9 | Li2SO4 | 0.0134 |
+| 10 | LiFTFSI (novel salt, no PubChem record) | 0.0113 |
+
 Japp and Jchem scores are on different scales: compare ranks, not
 magnitudes.
 
